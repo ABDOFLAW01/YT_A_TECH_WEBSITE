@@ -19,7 +19,7 @@ const ALLOWED_REDIRECT_HOSTS = new Set([
 
 module.exports = async function download(req, res) {
   if (!method(req, res, ["GET"])) return;
-  if (!configured(res, ["DATABASE_URL", "SESSION_SECRET", "GITHUB_TOKEN"])) return;
+  if (!configured(res, ["DATABASE_URL", "IP_HASH_SECRET", "GITHUB_TOKEN"])) return;
   const platform = typeof req.query?.platform === "string" ? req.query.platform : "";
   const assetName = PLATFORM_ASSETS[platform];
   if (!assetName) return json(res, 400, { message: "منصة التنزيل غير صالحة." });

@@ -1,12 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/admin.html", "destination": "/api/admin/page" }
-  ],
-  "functions": {
-    "api/admin/page.js": {
-      "includeFiles": "admin.html"
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",

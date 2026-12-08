@@ -2,7 +2,7 @@
   "name": "yt-a-tech-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "Arabic-first download portal and admin dashboard for YT_A_TECH",
+  "description": "Arabic-first public download portal for YT_A_TECH",
   "engines": {
     "node": ">=20"
   },

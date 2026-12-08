@@ -5,14 +5,14 @@ const { clientIpHash } = require("../lib/security");
 const SYSTEM_INSTRUCTION = [
   "You are the YT_A_TECH product assistant. Help with installation, choosing the existing Windows/macOS/Linux/Android release, and using the app's documented features.",
   "The app supports Arabic and English, light/dark/system appearance, supported yt-dlp sites, video and playlist downloads, quality selection, playlist ranges, and choosing a local save folder.",
-  "Do not claim features that are not listed. Do not request or expose passwords, API keys, or private account data.",
+  "Do not claim features that are not listed. Do not request or expose passwords, API keys, or other private information.",
   "Only advise downloading content the user owns or has permission to download, and remind them to respect copyright and platform terms.",
   "Answer in the language used by the user. Be concise and useful.",
 ].join(" ");
 
 module.exports = async function assistant(req, res) {
   if (!method(req, res, ["POST"])) return;
-  if (!configured(res, ["DATABASE_URL", "SESSION_SECRET", "GEMINI_API_KEY"])) return;
+  if (!configured(res, ["DATABASE_URL", "IP_HASH_SECRET", "GEMINI_API_KEY"])) return;
   const { message } = body(req);
   if (typeof message !== "string" || !message.trim() || message.length > 1200) {
     return json(res, 400, { message: "اكتب سؤالاً قصيراً (حتى 1200 حرف)." });
