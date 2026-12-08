@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10111d" />
+    <meta name="description" content="YT_A_TECH — نزّل النسخة الرسمية المناسبة لجهازك، وتابع آخر إصدار واطلب مساعدة الذكاء الاصطناعي." />
+    <title>YT_A_TECH — مركز التنزيل</title>
+    <link rel="icon" href="assets/a-tech-logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="portal.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-ar="انتقل إلى المحتوى" data-en="Skip to content">انتقل إلى المحتوى</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="YT_A_TECH">
+        <img src="assets/a-tech-logo.png" alt="" />
+        <span>YT_A_TECH</span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#downloads" data-ar="التنزيلات" data-en="Downloads">التنزيلات</a>
+        <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
+        <a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a>
+      </nav>
+      <div class="header-tools">
+        <button class="tool-button language-toggle" type="button" aria-label="Switch language">EN</button>
+        <button class="tool-button theme-toggle" type="button" aria-label="تبديل المظهر"><span aria-hidden="true">☼</span></button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="فتح القائمة"><span></span><span></span></button>
+    </header>
+
+    <main id="main">
+      <section class="hero page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span><span data-ar="مركز التنزيل الرسمي" data-en="OFFICIAL DOWNLOAD CENTER">مركز التنزيل الرسمي</span></p>
+          <h1 data-ar="كل تنزيلاتك.<br><em>في مكان واحد.</em>" data-en="Your downloads.<br><em>All in one place.</em>">كل تنزيلاتك.<br /><em>في مكان واحد.</em></h1>
+          <p class="hero-description" data-ar="YT_A_TECH أداة سطح مكتب وAndroid لتنزيل المحتوى المدعوم من yt-dlp. اختر جهازك، نزّل الإصدار المنشور، وابدأ من دون نسخ أو روابط غير رسمية." data-en="YT_A_TECH is a desktop and Android downloader for sites supported by yt-dlp. Choose your device, download the existing release, and get started from the official source.">YT_A_TECH أداة سطح مكتب وAndroid لتنزيل المحتوى المدعوم من yt-dlp. اختر جهازك، نزّل الإصدار المنشور، وابدأ من دون نسخ أو روابط غير رسمية.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#downloads"><span data-ar="اختر نسختك" data-en="Choose your version">اختر نسختك</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="release-meta" id="release-meta" aria-live="polite">
+            <span class="release-pill"><i></i><span id="release-version" data-ar="جارٍ جلب الإصدار الحقيقي…" data-en="Loading live release…">جارٍ جلب الإصدار الحقيقي…</span></span>
+            <span class="download-total"><strong id="total-downloads">—</strong><span data-ar="تنزيلات الإصدار" data-en="release downloads">تنزيلات الإصدار</span></span>
+          </div>
+          <p class="data-note" id="release-status" role="status"></p>
+        </div>
+        <div class="hero-art" aria-label="شعار YT_A_TECH">
+          <div class="art-glow"></div>
+          <img src="assets/a-tech-logo.png" alt="شعار A-TECH" />
+          <span class="art-orbit orbit-a"></span><span class="art-orbit orbit-b"></span>
+          <div class="art-label"><span>YT_A_TECH</span><small data-ar="سطح مكتب + Android" data-en="DESKTOP + ANDROID">سطح مكتب + Android</small></div>
+        </div>
+      </section>
+
+      <section class="download-section page-shell" id="downloads">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span class="section-index">01</span><span data-ar="النسخ المنشورة" data-en="PUBLISHED BUILDS">النسخ المنشورة</span></p>
+            <h2 data-ar="اختر جهازك،<br>والباقي علينا." data-en="Pick your device.<br>We’ve got the rest.">اختر جهازك،<br />والباقي علينا.</h2>
+          </div>
+          <p data-ar="روابط مباشرة إلى الإصدارات الموجودة بالفعل في مستودع التنزيلات. لا نبني نسخاً جديدة من هنا." data-en="Direct links to existing releases in the downloads repository. No new builds are created here.">روابط مباشرة إلى الإصدارات الموجودة بالفعل في مستودع التنزيلات. لا نبني نسخاً جديدة من هنا.</p>
+        </div>
+        <div class="download-grid" id="download-grid">
+          <article class="download-card featured" data-asset="YT_A_TECH-Setup.exe" data-platform="windows">
+            <div class="platform-symbol">⊞</div><span class="platform-tag">WINDOWS</span>
+            <h3 data-ar="Windows 10 / 11" data-en="Windows 10 / 11">Windows 10 / 11</h3>
+            <p data-ar="مثبّت 64-bit. اختر مجلد التثبيت واتبع الخطوات." data-en="64-bit installer. Choose an install folder and follow the setup steps.">مثبّت 64-bit. اختر مجلد التثبيت واتبع الخطوات.</p>
+            <a class="download-button" href="#downloads" aria-disabled="true" data-download-link><span data-ar="تنزيل Windows" data-en="Download Windows">تنزيل Windows</span><span>↙</span></a>
+            <small class="asset-count" data-ar="جارٍ قراءة عدد التنزيلات…" data-en="Loading download count…">جارٍ قراءة عدد التنزيلات…</small>
+          </article>
+          <article class="download-card" data-asset="app-debug.apk" data-platform="android">
+            <div class="platform-symbol">◉</div><span class="platform-tag">ANDROID</span>
+            <h3 data-ar="Android" data-en="Android">Android</h3>
+            <p data-ar="ملف APK للتثبيت اليدوي على الهاتف أو الجهاز اللوحي." data-en="APK for manual installation on phones and tablets.">ملف APK للتثبيت اليدوي على الهاتف أو الجهاز اللوحي.</p>
+            <a class="download-button" href="#downloads" aria-disabled="true" data-download-link><span data-ar="تنزيل APK" data-en="Download APK">تنزيل APK</span><span>↙</span></a>
+            <small class="asset-count" data-ar="جارٍ قراءة عدد التنزيلات…" data-en="Loading download count…">جارٍ قراءة عدد التنزيلات…</small>
+          </article>
+          <article class="download-card" data-asset="YT_A_TECH-macOS-arm64.dmg" data-platform="macos-arm64">
+            <div class="platform-symbol">⌘</div><span class="platform-tag">MACOS · APPLE SILICON</span>
+            <h3 data-ar="macOS — Apple Silicon" data-en="macOS — Apple Silicon">macOS — Apple Silicon</h3>
+            <p data-ar="ملف DMG لأجهزة Apple Silicon ‏M1 / M2 / M3 / M4." data-en="DMG for Apple Silicon Macs (M1 / M2 / M3 / M4).">ملف DMG لأجهزة Apple Silicon ‏M1 / M2 / M3 / M4.</p>
+            <a class="download-button" href="#downloads" aria-disabled="true" data-download-link><span data-ar="تنزيل DMG" data-en="Download DMG">تنزيل DMG</span><span>↙</span></a>
+            <small class="asset-count" data-ar="جارٍ قراءة عدد التنزيلات…" data-en="Loading download count…">جارٍ قراءة عدد التنزيلات…</small>
+          </article>
+          <article class="download-card" data-asset="YT_A_TECH-macOS-x64.dmg" data-platform="macos-x64">
+            <div class="platform-symbol">⌘</div><span class="platform-tag">MACOS · INTEL</span>
+            <h3 data-ar="macOS — Intel" data-en="macOS — Intel">macOS — Intel</h3>
+            <p data-ar="ملف DMG لأجهزة Mac بمعالجات Intel." data-en="DMG for Intel-based Macs.">ملف DMG لأجهزة Mac بمعالجات Intel.</p>
+            <a class="download-button" href="#downloads" aria-disabled="true" data-download-link><span data-ar="تنزيل DMG" data-en="Download DMG">تنزيل DMG</span><span>↙</span></a>
+            <small class="asset-count" data-ar="جارٍ قراءة عدد التنزيلات…" data-en="Loading download count…">جارٍ قراءة عدد التنزيلات…</small>
+          </article>
+          <article class="download-card" data-asset="YT_A_TECH-linux-amd64.deb" data-platform="linux-deb">
+            <div class="platform-symbol">◈</div><span class="platform-tag">LINUX · DEBIAN</span>
+            <h3 data-ar="Ubuntu / Debian" data-en="Ubuntu / Debian">Ubuntu / Debian</h3>
+            <p data-ar="حزمة DEB لمعمارية 64-bit." data-en="64-bit DEB package.">حزمة DEB لمعمارية 64-bit.</p>
+            <a class="download-button" href="#downloads" aria-disabled="true" data-download-link><span data-ar="تنزيل DEB" data-en="Download DEB">تنزيل DEB</span><span>↙</span></a>
+            <small class="asset-count" data-ar="جارٍ قراءة عدد التنزيلات…" data-en="Loading download count…">جارٍ قراءة عدد التنزيلات…</small>
+          </article>
+          <article class="download-card" data-asset="YT_A_TECH-linux-x86_64.rpm" data-platform="linux-rpm">
+            <div class="platform-symbol">◈</div><span class="platform-tag">LINUX · FEDORA</span>
+            <h3 data-ar="Fedora / RHEL" data-en="Fedora / RHEL">Fedora / RHEL</h3>
+            <p data-ar="حزمة RPM لمعمارية 64-bit." data-en="64-bit RPM package.">حزمة RPM لمعمارية 64-bit.</p>
+            <a class="download-button" href="#downloads" aria-disabled="true" data-download-link><span data-ar="تنزيل RPM" data-en="Download RPM">تنزيل RPM</span><span>↙</span></a>
+            <small class="asset-count" data-ar="جارٍ قراءة عدد التنزيلات…" data-en="Loading download count…">جارٍ قراءة عدد التنزيلات…</small>
+          </article>
+        </div>
+        <p class="license-note"><span>ⓘ</span><span data-ar="نزّل المحتوى الذي تملك حق تنزيله فقط، والتزم بحقوق النشر وشروط كل منصة." data-en="Only download content you have the right to download. Respect copyright and each platform’s terms.">نزّل المحتوى الذي تملك حق تنزيله فقط، والتزم بحقوق النشر وشروط كل منصة.</span></p>
+      </section>
+
+      <section class="features-section" id="features">
+        <div class="page-shell features-inner">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow"><span class="section-index">02</span><span data-ar="مصمم للاستخدام اليومي" data-en="BUILT FOR EVERYDAY USE">مصمم للاستخدام اليومي</span></p>
+              <h2 data-ar="بسيط من أول<br>رابط." data-en="Simple from the<br>first link.">بسيط من أول<br />رابط.</h2>
+            </div>
+            <p data-ar="الميزات المنشورة في التطبيق الحالي — لا وعود بميزات غير موجودة." data-en="Features in the current app release—no promises about functionality that isn’t there.">الميزات المنشورة في التطبيق الحالي — لا وعود بميزات غير موجودة.</p>
+          </div>
+          <div class="feature-list">
+            <article><span>01</span><div><h3 data-ar="واجهة عربية وإنجليزية" data-en="Arabic and English UI">واجهة عربية وإنجليزية</h3><p data-ar="بدّل لغة التطبيق بين العربية والإنجليزية." data-en="Switch the app interface between Arabic and English.">بدّل لغة التطبيق بين العربية والإنجليزية.</p></div><b>↗</b></article>
+            <article><span>02</span><div><h3 data-ar="فاتح أو داكن" data-en="Light or dark">فاتح أو داكن</h3><p data-ar="اختر المظهر الفاتح أو الداكن أو المطابق لإعداد النظام." data-en="Choose light, dark, or follow your system setting.">اختر المظهر الفاتح أو الداكن أو المطابق لإعداد النظام.</p></div><b>◐</b></article>
+            <article><span>03</span><div><h3 data-ar="فيديوهات وقوائم تشغيل" data-en="Videos and playlists">فيديوهات وقوائم تشغيل</h3><p data-ar="راجع معلومات الرابط، وحدد الجودة ونطاق عناصر قائمة التشغيل." data-en="Preview link details, choose quality, and select a playlist range.">راجع معلومات الرابط، وحدد الجودة ونطاق عناصر قائمة التشغيل.</p></div><b>▤</b></article>
+            <article><span>04</span><div><h3 data-ar="مكان الحفظ باختيارك" data-en="Save where you choose">مكان الحفظ باختيارك</h3><p data-ar="حدّد مجلد التنزيل على جهازك." data-en="Choose the download folder on your device.">حدّد مجلد التنزيل على جهازك.</p></div><b>⌖</b></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="account-section page-shell">
+        <div>
+          <p class="eyebrow eyebrow-dark"><span class="section-index">03</span><span data-ar="إدارة ومتابعة" data-en="ADMIN & ACTIVITY">إدارة ومتابعة</span></p>
+          <h2 data-ar="تابع النشاط<br>من لوحة الإدارة." data-en="Track activity<br>in the admin panel.">تابع النشاط<br />من لوحة الإدارة.</h2>
+          <p data-ar="لا توجد حسابات دخول للمستخدمين. يحتفظ الموقع بسجل الحسابات الإدارية ونقرات التنزيل، ويعرض إحصاءات الإصدارات الفعلية من GitHub." data-en="There are no user sign-in accounts. The admin panel manages account records and download activity, with live release metrics from GitHub.">لا توجد حسابات دخول للمستخدمين. يحتفظ الموقع بسجل الحسابات الإدارية ونقرات التنزيل، ويعرض إحصاءات الإصدارات الفعلية من GitHub.</p>
+          <a class="button button-outline" href="admin.html"><span data-ar="فتح لوحة الإدارة" data-en="Open admin panel">فتح لوحة الإدارة</span><span>↗</span></a>
+        </div>
+        <a class="admin-card" href="admin.html">
+          <span class="admin-icon">⌘</span><span class="admin-label" data-ar="مساحة المشرف" data-en="ADMIN SPACE">مساحة المشرف</span>
+          <strong data-ar="الحسابات<br>والنشاط" data-en="Accounts<br>& activity">الحسابات<br />والنشاط</strong>
+          <span class="admin-arrow">↙</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-shell footer-inner">
+        <a class="brand" href="index.html"><img src="assets/a-tech-logo.png" alt="" /><span>YT_A_TECH</span></a>
+        <p data-ar="أداة مستقلة. نزّل المحتوى الذي تملك حق تنزيله." data-en="An independent tool. Only download content you have rights to.">أداة مستقلة. نزّل المحتوى الذي تملك حق تنزيله.</p>
+        <span>© <span id="year"></span> YT_A_TECH</span>
+      </div>
+    </footer>
+
+    <button class="assistant-fab" id="assistant-open" type="button" aria-expanded="false"><span aria-hidden="true">✦</span><span data-ar="اسأل المساعد" data-en="Ask AI">اسأل المساعد</span></button>
+    <section class="assistant-panel" id="assistant-panel" aria-label="مساعد YT_A_TECH" hidden>
+      <div class="assistant-heading"><div><strong data-ar="مساعد YT_A_TECH" data-en="YT_A_TECH assistant">مساعد YT_A_TECH</strong><small data-ar="إجابات بالذكاء الاصطناعي" data-en="AI-powered answers">إجابات بالذكاء الاصطناعي</small></div><button type="button" id="assistant-close" aria-label="إغلاق">×</button></div>
+      <div class="assistant-messages" id="assistant-messages" aria-live="polite"><p class="assistant-welcome" data-ar="اسأل عن تثبيت التطبيق أو اختيار النسخة. لا تشارك كلمات مرور أو روابط خاصة." data-en="Ask about installing the app or choosing a build. Don’t share passwords or private links.">اسأل عن تثبيت التطبيق أو اختيار النسخة. لا تشارك كلمات مرور أو روابط خاصة.</p></div>
+      <form class="assistant-form" id="assistant-form"><label class="sr-only" for="assistant-input" data-ar="رسالتك" data-en="Your message">رسالتك</label><input id="assistant-input" maxlength="1200" autocomplete="off" placeholder="اكتب سؤالك…" data-placeholder-ar="اكتب سؤالك…" data-placeholder-en="Ask a question…" required /><button type="submit" aria-label="إرسال">↑</button></form>
+      <small class="ai-disclaimer" data-ar="لا ترسل بيانات شخصية. تتطلب الميزة إعداد Google AI Studio." data-en="Don’t send personal data. Requires Google AI Studio configuration.">لا ترسل بيانات شخصية. تتطلب الميزة إعداد Google AI Studio.</small>
+    </section>
+    <script src="assistant.js" defer></script>
+  </body>
+</html>
