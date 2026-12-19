@@ -28,6 +28,8 @@ assert.match(html, /<html lang="ar" dir="rtl"/, "Arabic RTL should be the defaul
 assert.match(html, /data-en=/, "The portal should expose English translations");
 assert.match(html, /data-asset="YT_A_TECH-Setup\.exe"/, "The existing Windows installer should be linked");
 assert.match(html, /data-asset="app-debug\.apk"/, "The existing Android APK should be linked");
+assert.equal((html.match(/data-download-link/g) || []).length, 6, "All six platform download cards should exist");
+assert.equal((html.match(/aria-disabled="true" tabindex="-1" data-download-link/g) || []).length, 6, "Downloads must stay disabled until a published asset is confirmed");
 assert.doesNotMatch(html, /admin|account|login|sign.?in|مشرف|الإدارة|الحساب/i, "The public portal must not expose admin, account, or sign-in UI");
 for (const removed of [
   "admin.html",
@@ -44,7 +46,11 @@ for (const removed of [
 ]) {
   assert.equal(fs.existsSync(removed), false, `${removed} should be removed`);
 }
-assert.match(fs.readFileSync("app.js", "utf8"), /\/api\/download\?platform=/, "Downloads should use the existing-release proxy");
+const appSource = fs.readFileSync("app.js", "utf8");
+assert.match(appSource, /\/api\/download\?platform=/, "Downloads should use the existing-release proxy");
+assert.match(appSource, /asset\.download_url/, "Downloads should use the published GitHub asset URL when available");
+assert.match(appSource, /github_token_required/, "The page should explain when private release access is missing");
+assert.doesNotMatch(appSource, /Live count requires repository access|العدد الحقيقي يتطلب ربط المستودع/, "The page must not show a vague repository-linking message");
 
 const vercelConfig = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
 assert.equal(vercelConfig.rewrites, undefined, "The site must not define management routes");
@@ -54,6 +60,8 @@ assert.doesNotMatch(schema, /CREATE TABLE IF NOT EXISTS users|user_id|login_even
 
 const releaseSource = fs.readFileSync("lib/releases.js", "utf8");
 assert.match(releaseSource, /download_count/, "Release metrics must come from GitHub asset counts");
+assert.match(releaseSource, /ABDOFLAW01\/YT_A_TECH/, "The configured repository default should match the existing app releases");
+assert.doesNotMatch(releaseSource, /YT_A_TECH-Downloads/, "The obsolete release repository must not be used");
 assert.match(fs.readFileSync("api/download.js", "utf8"), /PLATFORM_ASSETS/, "Downloads should be restricted to the existing platform assets");
 
 const assistantSource = fs.readFileSync("api/assistant.js", "utf8");
