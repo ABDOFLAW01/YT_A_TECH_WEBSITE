@@ -92,7 +92,11 @@ async function loadReleases() {
     document.querySelectorAll("[data-download-link]").forEach((link) => {
       const card = link.closest(".download-card");
       const asset = data.assets.find((item) => item.name === card.dataset.asset);
-      if (asset && asset.id) {
+      if (asset && asset.download_url) {
+        link.href = asset.download_url;
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("tabindex");
+      } else if (asset && asset.id) {
         link.href = `/api/download?platform=${encodeURIComponent(card.dataset.platform)}`;
         link.removeAttribute("aria-disabled");
         link.removeAttribute("tabindex");

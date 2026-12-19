@@ -11,6 +11,6 @@ module.exports = async function health(req, res) {
     ai_ready: Boolean(process.env.DATABASE_URL && process.env.SESSION_SECRET && process.env.GEMINI_API_KEY),
     releaseRepository: repository,
     releaseToken,
-    releaseConfigured: Boolean(repository && releaseToken),
+    releaseRepositoryConfigured: Boolean(repository),
   });
 };

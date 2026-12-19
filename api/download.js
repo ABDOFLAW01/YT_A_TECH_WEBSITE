@@ -31,13 +31,6 @@ module.exports = async function download(req, res) {
         message: "إعداد GITHUB_RELEASES_REPO غير صالح. استخدم الصيغة owner/repository.",
       });
     }
-    if (!process.env.GITHUB_TOKEN) {
-      return json(res, 503, {
-        code: "github_token_required",
-        message: "التنزيل غير مهيأ: أضف GITHUB_TOKEN بصلاحية Contents للقراءة على مستودع الإصدارات الخاص.",
-      });
-    }
-
     const releaseData = await fetchReleases();
     if (!releaseData.available) {
       const status = releaseData.code === "github_request_failed" ? 502 : 503;
@@ -51,13 +44,14 @@ module.exports = async function download(req, res) {
       });
     }
 
+    const headers = {
+      Accept: "application/octet-stream",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "YT-A-TECH-Portal",
+    };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     const response = await fetch(`https://api.github.com/repos/${repository}/releases/assets/${asset.id}`, {
-      headers: {
-        Accept: "application/octet-stream",
-        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "YT-A-TECH-Portal",
-      },
+      headers,
       redirect: "manual",
     });
     const location = response.headers.get("location");

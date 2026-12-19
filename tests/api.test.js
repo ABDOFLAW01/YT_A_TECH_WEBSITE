@@ -50,10 +50,16 @@ test("download endpoint rejects non-existent platform identifiers", async () => 
   }
 });
 
-test("download endpoint explains that a GitHub token is required", async () => {
+test("download endpoint explains when a private repository requires a GitHub token", async () => {
   const names = ["DATABASE_URL", "IP_HASH_SECRET", "GITHUB_TOKEN", "GITHUB_RELEASES_REPO"];
   const previous = Object.fromEntries(names.map((name) => [name, process.env[name]]));
   names.forEach((name) => { delete process.env[name]; });
+  const originalFetch = global.fetch;
+  global.fetch = async () => ({
+    ok: false,
+    status: 404,
+    headers: new Headers(),
+  });
   try {
     const res = responseStub();
     await download({ method: "GET", query: { platform: "windows" }, headers: {} }, res);
@@ -61,6 +67,7 @@ test("download endpoint explains that a GitHub token is required", async () => {
     assert.equal(res.payload.code, "github_token_required");
     assert.match(res.payload.message, /GITHUB_TOKEN/);
   } finally {
+    global.fetch = originalFetch;
     names.forEach((name) => {
       if (previous[name] === undefined) delete process.env[name];
       else process.env[name] = previous[name];
@@ -107,7 +114,20 @@ test("release endpoint returns real release assets and download counts", async (
       tag_name: "v1.2.3",
       draft: false,
       prerelease: false,
-      assets: [{ id: 123, name: "YT_A_TECH-Setup.exe", download_count: 7 }],
+      assets: [
+        {
+          id: 123,
+          name: "YT_A_TECH-Setup.exe",
+          download_count: 7,
+          browser_download_url: "https://github.com/ABDOFLAW01/YT_A_TECH/releases/download/v1.2.3/YT_A_TECH-Setup.exe",
+        },
+        {
+          id: 124,
+          name: "unexpected.bin",
+          download_count: 0,
+          browser_download_url: "https://example.com/unexpected.bin",
+        },
+      ],
     }],
   });
 
@@ -117,6 +137,8 @@ test("release endpoint returns real release assets and download counts", async (
     assert.equal(res.code, 200);
     assert.equal(res.payload.tag_name, "v1.2.3");
     assert.equal(res.payload.assets[0].download_count, 7);
+    assert.equal(res.payload.assets[0].download_url, "https://github.com/ABDOFLAW01/YT_A_TECH/releases/download/v1.2.3/YT_A_TECH-Setup.exe");
+    assert.equal(res.payload.assets[1].download_url, null);
     assert.equal(res.payload.total_downloads, 7);
   } finally {
     global.fetch = originalFetch;
@@ -152,12 +174,10 @@ test("release endpoint reports an invalid repository setting", async () => {
   }
 });
 
-test("download endpoint redirects every published platform without analytics configuration", async () => {
+test("download endpoint redirects every public platform without token or analytics configuration", async () => {
   const names = ["DATABASE_URL", "IP_HASH_SECRET", "GITHUB_TOKEN", "GITHUB_RELEASES_REPO"];
   const previous = Object.fromEntries(names.map((name) => [name, process.env[name]]));
   names.forEach((name) => { delete process.env[name]; });
-  process.env.GITHUB_TOKEN = "test-only";
-
   const platforms = [
     ["windows", "YT_A_TECH-Setup.exe"],
     ["android", "app-debug.apk"],
@@ -179,6 +199,7 @@ test("download endpoint redirects every published platform without analytics con
             id: 123 + index,
             name,
             download_count: index,
+            browser_download_url: `https://github.com/ABDOFLAW01/YT_A_TECH/releases/download/v1.0.4/${encodeURIComponent(name)}`,
           })),
         }],
       };
@@ -219,7 +240,7 @@ test("health endpoint reports readiness flags, never secret values", async () =>
     assert.equal(typeof res.payload.ai_ready, "boolean");
     assert.equal(res.payload.releaseRepository, "ABDOFLAW01/YT_A_TECH");
     assert.equal(res.payload.releaseToken, false);
-    assert.equal(res.payload.releaseConfigured, false);
+    assert.equal(res.payload.releaseRepositoryConfigured, true);
     assert.equal(Object.hasOwn(res.payload, "admin_access_ready"), false);
     assert.equal(JSON.stringify(res.payload).includes(process.env.DATABASE_URL || "secret-value"), false);
   } finally {

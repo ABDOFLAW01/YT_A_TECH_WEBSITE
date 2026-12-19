@@ -48,6 +48,7 @@ for (const removed of [
 }
 const appSource = fs.readFileSync("app.js", "utf8");
 assert.match(appSource, /\/api\/download\?platform=/, "Downloads should use the existing-release proxy");
+assert.match(appSource, /asset\.download_url/, "Downloads should use the published GitHub asset URL when available");
 assert.match(appSource, /github_token_required/, "The page should explain when private release access is missing");
 assert.doesNotMatch(appSource, /Live count requires repository access|العدد الحقيقي يتطلب ربط المستودع/, "The page must not show a vague repository-linking message");
 
